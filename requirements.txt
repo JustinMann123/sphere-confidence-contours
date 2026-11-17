@@ -1,0 +1,5 @@
+numpy
+scipy
+matplotlib
+meander==0.0.3
+pmagpy
