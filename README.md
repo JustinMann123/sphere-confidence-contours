@@ -1,6 +1,6 @@
 # Sphere Confidence Contours
 
-Python code for drawing confidence region contours (for example the 95% region) of a probability distribution on a sphere, with a focus on palaeomagnetic directions and poles.
+Python code for drawing confidence region contours (for example, the 95% region) of a probability distribution on a sphere, with a focus on palaeomagnetic directions and poles.
 
 ![Example contours](04_meander/figures/example_contours.png)
 
@@ -70,7 +70,7 @@ To download a single file, click on it and then click the **Download raw file** 
 *To do: list the main limitations, for example how the point spacing limits accuracy, and any assumptions about the input data.*
 
 ## References
-
+- Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
 - González, Á. (2010). Measurement of areas on a sphere using Fibonacci and latitude–longitude lattices. *Mathematical Geosciences*, 42, 49–64. https://doi.org/10.1007/s11004-009-9257-x
 - Heslop, D. (2026). *PmagPylot* [Knowledge base]. GitHub. https://github.com/dave-heslop74/PmagPylot (commit e0415cd, accessed 17 November 2026)
 - Kent, J. T. (1982). The Fisher-Bingham distribution on the sphere. *Journal of the Royal Statistical Society: Series B*, 44(1), 71–80.
@@ -84,10 +84,17 @@ Justin Mann, The Australian National University.
 Supervisor: A/Prof David Heslop.
 
 ## Acknowledgements
+## Use of generative AI
 
-The test-data generator (`data/make_test_data.py`) was written with the help of Claude (Anthropic).
+Claude, a large language model developed by Anthropic (Anthropic, 2026), was used throughout this project to assist with code, test data and documentation. All code was run, tested and checked by the author, and the author is responsible for all methods and results presented.
 
-*To do: add your AI-use statement for the rest of the project, if your course requires one.*
+- **Test data:** Claude generated the synthetic test datasets and wrote `data/#######.py`, which builds a Fibonacci lattice and scores it with one or more Kent distributions.
+- **01 Ship and bearing - 02 Ship and bearing, split:** The method was designed by the author. Claude explained each step, provided hints and the bearing formula, and helped to find and fix errors.
+- **02 
+- **04 meander:** Claude explained its source code and provided parts of code for the contouring steps. Further, Assitance with understanding the IceCube skyreader code that the cutoff calculation is adapted from.
+- **Plotting:** Claude provided code for fixing the 0/360 longitude jump on latitude and longitude plots, and for plotting contours on an equal-area stereonet using PmagPy.
+
+
 
 ## Licence
 
