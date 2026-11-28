@@ -14,10 +14,10 @@ Each method has its own folder with a notebook, a short README and figures. The 
 
 | Folder | Method | Handles two regions? | Works anywhere on the sphere? | Notes |
 |---|---|---|---|---|
-| [01_ship_and_bearing](01_ship_and_bearing) | Ship and bearing | *to fill* | *to fill* | *to fill* |
-| [02_ship_and_bearing_split](02_ship_and_bearing_split) | Ship and bearing, split into two halves | *to fill* | *to fill* | *to fill* |
-| [03_marching_triangles](03_marching_triangles) | Marching triangles | *to fill* | *to fill* | *to fill* |
-| [04_meander](04_meander) | meander (final method) | *to fill* | *to fill* | *to fill* |
+| [01_polar angle sorting | polar angle sorting | *NO* | *NO* | *to fill* |
+| [02_polar angle sorting | polar angle sorting, split into two halves | *YES* | *NO* | *to fill* |
+| [03_planar projection triangulation contouring | Marching triangles | *YES* | *YES* | *to fill* |
+| [04_meander](04_meander) | meander (final method) | *YES* | *YES* | *to fill* |
 
 ## Repository layout
 
@@ -25,7 +25,7 @@ Each method has its own folder with a notebook, a short README and figures. The 
 sphere-confidence-contours/
 ├── README.md                     overview (this file)
 ├── data/                         test data shared by every method
-│   ├── make_test_data.py         script for making your own test data
+│   ├── make_test_data.py         script for making your own test data (David verified)  
 │   ├── bimodal_A.txt
 │   └── bimodal_B.txt
 ├── 01_ship_and_bearing/
@@ -36,19 +36,12 @@ sphere-confidence-contours/
 
 ## What you need
 
-Python 3 with numpy, matplotlib and meander. PmagPy is also needed for the stereonet plots. Anaconda already includes numpy and matplotlib. Anything missing can be installed by running this in a Jupyter cell:
+Python 3 with numpy, matplotlib and meander. PmagPy is also needed for the stereonet plots.  Anything missing can be installed by running this line:
 
 ```
 %pip install numpy matplotlib meander pmagpy
 ```
 
-## How to use
-
-1. Download the repository by clicking the green **Code** button and then **Download ZIP**, or copy the code straight from any notebook.
-2. Open the folder of the method you want to look at.
-3. Open its notebook in Jupyter and select **Kernel > Restart & Run All**.
-
-Each notebook loads its data from the shared `data` folder.
 
 ## Test data
 
@@ -67,7 +60,7 @@ To download a single file, click on it and then click the **Download raw file** 
 
 ## Limitations
 
-*To do: list the main limitations, for example how the point spacing limits accuracy, and any assumptions about the input data.*
+*To do: list the main limitations, for example, how the point spacing limits accuracy, and any assumptions about the input data.*
 
 ## References
 - Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
@@ -81,18 +74,21 @@ To download a single file, click on it and then click the **Download raw file** 
 ## Author
 
 Justin Mann, The Australian National University.
-Supervisor: A/Prof David Heslop.
+Supervisor: Dr David Heslop, Research School of Earth Sciences, The Australian National University
 
 ## Acknowledgements
 ## Use of generative AI
 
 Claude, a large language model developed by Anthropic (Anthropic, 2026), was used throughout this project to assist with code, test data and documentation. All code was run, tested and checked by the author, and the author is responsible for all methods and results presented.
 
-- **Test data:** Claude generated the synthetic test datasets and wrote `data/#######.py`, which builds a Fibonacci lattice and scores it with one or more Kent distributions.
-- **01 Ship and bearing - 02 Ship and bearing, split:** The method was designed by the author. Claude explained each step, provided hints and the bearing formula, and helped to find and fix errors.
-- **02 
-- **04 meander:** Claude explained its source code and provided parts of code for the contouring steps. Further, Assitance with understanding the IceCube skyreader code that the cutoff calculation is adapted from.
-- **Plotting:** Claude provided code for fixing the 0/360 longitude jump on latitude and longitude plots, and for plotting contours on an equal-area stereonet using PmagPy.
+- **Test data:** Claude generated the synthetic test datasets and wrote `data/#######.py`, which builds a Fibonacci lattice and scores it with one or more Kent distributions
+
+- **01 Ship and bearing
+- **02 Ship and bearing, split:** 
+- **03  
+- **04 meander:** Claude was used to explain the IceCube project and its source code. I also got it to provide parts of code for the contouring steps. Further, Assitance with understanding the IceCube skyreader code that the cutoff calculation is adapted from.
+  
+- **Plotting:** Claude was used in conjunction with Heslop, D. (2026). *PmagPylot to determine the most suitable plotting to integrate with PYMAGpy. 
 
 
 
