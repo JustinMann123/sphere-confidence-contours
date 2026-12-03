@@ -17,7 +17,7 @@ Each method has its own folder with a notebook, a short README and figures. The 
 | [01_polar angle sorting | polar angle sorting | *NO* | *NO* | *to fill* |
 | [02_polar angle sorting | polar angle sorting, split into two halves | *YES* | *NO* | *to fill* |
 | [03_planar projection triangulation contouring | Marching triangles | *YES* | *YES* | *to fill* |
-| [04_meander](04_meander) | meander (final method) | *YES* | *YES* | *to fill* |
+| 04_meandering triangles | meander (final method) | *YES* | *YES* | *to fill* |
 
 ## Repository layout
 
