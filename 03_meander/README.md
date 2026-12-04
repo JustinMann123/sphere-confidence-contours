@@ -73,10 +73,13 @@ To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (`pdf >
 
 The remaining filtered points and all thresholds are passed to meander's `spherical_contours` in a single call, so the triangles are built only once. However, the meander algorithm requires points to be represented in radians, accounting for the change to colatitude. For each threshold, meander returns one closed loop of points per region. An example of this is shown in Figure 2, where a bimodal example was used with two threshold values (95% & 80%) (See how the meander algorithm works below)
 
-
+![Meander filter example](figures/Bimodal20%contour.png)
+*Figure 2. Example of Meander contouring two thresholds on a flat plane.*
 
 
 ### 5. Converting, saving and plotting
+
+Meander returns colatitude and longitude in radians, which are converted to latitude and longitude in degrees, with longitude from 0° to 360°. Each loop is saved to CSV with its confidence level and loop number (adapted from skyreader `_save_contours`, `plot.py` lines 887 to 918). The loops are plotted on an equal-area net with PmagPy (`ipmag.plot_net` and `pmag.dimap`; Tauxe et al., 2016), with the lower hemisphere drawn solid and the upper hemisphere dashed.
 
 
 ### 6. Testing against a known distribution
