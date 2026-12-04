@@ -70,22 +70,21 @@ To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (`pdf >
 *Figure 1. Effect of PDF threshold filtering on `example_data` at the 95% confidence level, comparing the lattice with pins retained after applying the lower cutoff and both lower and upper cutoffs.*
 
 ### 4. Tracing the contours
-
-The remaining filtered points and all thresholds are passed to meander's `spherical_contours` in a single call, so the triangles are built only once. However, the meander algorithm requires points to be represented in radians, accounting for the change to colatitude. For each threshold, meander returns one closed loop of points per region. An example of this is shown in Figure 2, where a bimodal example was used with two threshold values (95% & 80%) (See how the meander algorithm works below)
+To use the Spherical_contours function of the meander algorithm, we must first transform the lat and lon to radians, accounting for the colatitude as well. From here, the remaining and newly transformed filtered points (Theta, phi and pdf) and the desired thresholds are passed to meander's spherical_contours algorithm. By doing this we build all the triangles once to spare any computational expense. By performing a linear interpolation, Meander returns one closed loop of points on the contour line (for each region and threshold). An example of this is shown in Figure 2, where a bimodal example was used with two threshold values (95% & 80%) (See a more detailed version how the meander algorithm works below)
 
 ![Bimodal contour on a plane](figures/Bimodal%20contour.png)
 
 *Figure 2. Confidence contours for a bimodal spherical distribution (two_poles_data).*
 
 
-### 5. Converting, saving and plotting
+### 5. Converting back and plotting 
 
-Meander returns colatitude and longitude in radians, which are converted to latitude and longitude in degrees, with longitude from 0° to 360°. Each loop is saved to CSV with its confidence level and loop number (adapted from skyreader `_save_contours`, `plot.py` lines 887 to 918). The loops are plotted on an equal-area net with PmagPy (`ipmag.plot_net` and `pmag.dimap`; Tauxe et al., 2016), with the lower hemisphere drawn solid and the upper hemisphere dashed.
+For each threshold, meander returns one array per loop. Each array contains the points along that loop in order, with the last point repeating the first so the loop is closed. Each point is then converted back into latitude and longitude or inclination and declination. The points are stored by confidence level and loop, and saved with the columns probability, loop, latitude and longitude. 
+
+**Plotting.** 
 
 
 ### 6. Testing against a known distribution
-
-
 
 
 ## How the meander algorithm works
@@ -103,34 +102,17 @@ Meander returns colatitude and longitude in radians, which are converted to lati
 ### Placing the points
 
 
+## Testing results 
+
+
 ## Source and credibility 
 
-The contouring is done by meander v0.0.3 (Austin Schneider, IceCube; LGPL-3.0). IceCube uses the same function for neutrino confidence regions in skyreader v1.6.3 (`plot.py`, lines 339 and 362 to 366). The functions used are in `meander/contour_compute.py`:
-
-
-## Testing against a known answer
-
-
-| File | Regions | % | Pins | Mean error (°) | Max error (°) | Bias (°) |
-|---|---|---|---|---|---|---|
-| fisher_one | 1 | 95 | 100,000 | 0.007 | 0.018 | +0.007 |
-| fisher_one | 1 | 68 | 100,000 | 0.006 | 0.012 | -0.006 |
-| fisher_two | 2 | 95 | 100,000 | 0.003 | 0.014 | +0.003 |
-| fisher_two | 2 | 68 | 100,000 | 0.009 | 0.015 | -0.009 |
-| fisher_one | 1 | 95 | 1,000,000 | 0.003 | 0.004 | +0.003 |
-| fisher_one | 1 | 68 | 1,000,000 | 0.002 | 0.002 | -0.002 |
-
-![Figure 3](figures/fig3_fisher_test.png)
-
-*Figure 3. Meander's 95% line (black) over the exact Fisher contour (red dashed).*
-
-All lines were closed and the correct number of regions was found. The errors are about 100 times smaller than the pin spacing (0.64° for 100,000 pins) and fall as pins are added. For comparison, the planar projection method (folder 02) gave similar errors, while polar angle sorting (folder 01) placed the 95% line 0.37° inside the true line on average.
+The contouring algorithm used: meander v0.0.3 (Austin Schneider, IceCube; LGPL-3.0). It was identified that meander v0.0.3 was utilised by the IceCube Neutrino Observatory GitHub (https://github.com/icecube)  for neutrino confidence regions in skyreader v1.6.3 (`plot.py`, lines 339 and 362 to 366). 
 
 ## Limitations
 
 - Points are placed by linear interpolation, so accuracy is limited by the pin spacing.
 - Triangulating all 10^7 pins without filtering is computationally expensive. With filtering, the step can still be slow but is an improvement.
-- The input must be equal-area; a regular latitude-longitude grid gives incorrect percentages.
 - A region only a few pins wide can break the removal step.
 
 ## How to run
@@ -141,12 +123,9 @@ All lines were closed and the correct number of regions was found. The errors ar
 
 ## References
 
-- Barber, C. B., Dobkin, D. P., & Huhdanpaa, H. (1996). The Quickhull algorithm for convex hulls. *ACM Transactions on Mathematical Software*, 22(4), 469–483.
-- Fisher, R. A. (1953). Dispersion on a sphere. *Proceedings of the Royal Society of London A*, 217, 295–305.
-- González, Á. (2010). Measurement of areas on a sphere using Fibonacci and latitude–longitude lattices. *Mathematical Geosciences*, 42, 49–64.
 - Heslop, D. (2026). PmagPylot. https://github.com/dave-heslop74/PmagPylot
 - IceCube Collaboration (WIPAC). skyreader v1.6.3. https://github.com/icecube/skyreader
 - Schneider, A. meander v0.0.3. https://github.com/austinschneider/meander
 - Tauxe, L., et al. (2016). PmagPy: Software package for paleomagnetic data analysis and a bridge to the Magnetics Information Consortium (MagIC) Database. *Geochemistry, Geophysics, Geosystems*, 17(6), 2450–2463.
-- Virtanen, P., et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272.
+
 
