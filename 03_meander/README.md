@@ -2,9 +2,9 @@
 
 ## Summary
 
-This folder contains the final method for contouring confidence regions of a probability density function (pdf) on a sphere. The input is latitude, longitude and pdf on an equal-area Fibonacci lattice, plus the percentages the user wants (e.g. 95%). Each percentage is converted to a pdf cutoff, and the contour is traced with the meander package using marching triangles directly on the sphere. The closed lines are plotted on a PmagPy stereonet and saved to CSV. Against an exactly known Fisher contour, the mean error was 0.007° with 100,000 points.
+Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions are therefore not restricted to circles. They may be elongated or curved, cover a pole, cross the 0°/360° longitude boundary, or split into separate parts such as normal and reversed polarity. This work develops and tests the final step of that workflow, which traces the boundary of each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on average 0.007° from the true line with 100,000 points, and 0.003° with 1,000,000 points. Further, the region it enclosed held 95.00% of the probability, with only 4 of 1,000,000 points lying between the traced and true lines. In comparison, polar angle sorting placed the line on average 0.37° inside the true boundary, while the flat projection matched meander but depended on the choice of projection centre. The final lines are plotted on a PmagPy stereonet and saved as latitude and longitude.
 
-## Files in this folder
+## Whats in this folder
 
 | File | What it is |
 |---|---|
@@ -14,68 +14,94 @@ This folder contains the final method for contouring confidence regions of a pro
 
 ## What we have and what we need
 
-The pdf is supplied as up to 10^7 points (pins) on a Fibonacci lattice (González, 2010), each holding a pdf value from David Heslop's code. Because the lattice is equal-area, every pin represents the same area of the sphere. From this, the method needs to:
+### What we have
 
-1. draw a line at any percentage the user asks for;
-2. handle any number of separate regions, such as normal and reversed poles;
-3. work at the poles and across the 0°/360° longitude boundary;
-4. return latitude and longitude that PmagPy can plot.
+The confidence region is defined in the following steps (Heslop and Roberts, in prep.):
 
+1. Create about 10^7 approximately evenly spaced locations on the sphere using a Fibonacci lattice (González, 2010).
+2. Transform the locations to declinations and inclinations using the change-of-variables transform or its inverse.
+3. Determine the directional pdf, f_D, for each direction from the distribution of interest e.g. Fisher.
+4. Determine the pole pdf, f_VGP, for each corresponding pole position.
+5. Find the probability mass of each pole position. As the lattice is equal-area, each point covers the same area, 4π/N.
+6. Sort the probability masses into descending order, and sort the f_VGP values into the same order.
+7. Find the index, i, where the cumulative sum of the probability mass reaches C/100. The sorted f_VGP value at index i is the pdf threshold of the C% confidence region.
+
+The result is the latitude, longitude and a probability density function at every point, and a threshold for each confidence level.
+
+### What we need
+
+The steps mentioned above define a threshold that shows which points lie inside the C% region. However, this does not define the exact boundary of the region. The points above the threshold are a scattered set of points, each with an assigned pdf value. These points are unordered, so they cannot simply be joined into a line directly. Furthermore, no point lies exactly on the threshold, so the boundary of the confidence region lies somewhere between a two points with differing PDF values. We must also consider that the region may be split into separate parts, such as normal and reversed poles, and it may cover a pole or cross the equator.
+
+To be able to plot one or many defined confidence regions, the boundary must be traced as ordered, interpolated, and closed lines. The method needs to:
+
+1. trace a closed line at the threshold for any confidence level;
+2. find any number of separate regions
+3. work at the poles and across 0°/360°
+4. interpolate the exact boundary between points
+5. return latitude and longitude that PmagPy can plot on a stereonet. 
+   
 ## Method overview
 
-![Figure 1](figures/fig1_pipeline.png)
 
-*Figure 1. Workflow. Percentages are converted to cutoffs, pins far from the cutoffs are removed, the remaining pins are triangulated on the sphere, the contour is traced through the triangles, and the lines are plotted on a stereonet.*
+*Figure 1. Workflow. Percentages are converted to cutoffs, pins far from the cutoffs are removed, the remaining pins are triangulated on the sphere, the contour is traced through the triangles; and the lines are plotted on a stereonet.*
 
 Each step is described below in the order it runs.
 
 ## How it works
 
-### 1. Percentages to cutoffs
+### 1. Input data
+The input is an array of latitude, longitude and pdf for each of 10^7 points on the Fibonacci lattice. Additional input is required from the user to define the confidence levels they are interested in, e.g. 95% and 80%. In pole space, latitude and longitude are the pole position. In directional space, inclination and declination, however, this example will work in both pole space and directional space. For this workbook, we have used lat and lon to represent inclination and declination, respectively. 
 
-The pdf values are sorted from highest to lowest and a running total is kept. The cutoff for a percentage p is the pdf value where the running total first reaches p. This is valid because each pin covers the same area. The code is adapted from IceCube skyreader (`handle_map_data.py`, lines 219 to 229), with `/ np.sum(pdf)` added because the pdf here is per steradian.
+### 2. Confidence levels to thresholds
 
-### 2. Removing pins far from the line
+The goal was to have the user easily define the target confidence levels they want to contour. This can be achived by definng the number of levels and C% they are interested in 
 
-Pins with a pdf below 0.2 times the lowest cutoff are removed, which drops 83 to 99% of the pins in the test files. A contour line always runs between a pin above and a pin below the cutoff, so a margin below the lowest cutoff is kept. No upper limit is used, as it removed only 0 to 7% of pins and risked removing pins the line needs.
+(probability_levels = (
+    np.array([0.7, 0.9])
+) (Note: user can add as many levels as they desire) 
+Given the probability level, the respective pdf value must also be found (i.e., probability level (C% of 0.9 = pdf value of 0.004) To do this, the pdf values are sorted from highest to lowest and added up one at a time, starting from the highest pdf value (important for steps below to capture e.g. 90% not 10%). Each running total is divided by the sum of all pdf values, giving a fraction of the total probability (0 - 1). The threshold is the pdf value at which this fraction first reaches the confidence level, e.g. 0.9 for a 90% region. Every point with a pdf at or above the threshold lies inside the region.   
 
-### 3. Triangulating the sphere
+### 3. Filtering pins far from the line
+Due to the number of points and the algorithm used to interpolate and contour a single or multiple boundaries, the program is unnecessarily computationally expensive. Therefore, Filtering was implemented to remove pins outside a range surrounding the desired threshold. To accomplish this, pins with a pdf below 0.2 times the lowest threshold are removed before contouring. For a singular unimodal contour with a 95% confidence level pdf >= 0.1 * min(contour_levels) filters out 
 
-meander converts each pin to an x, y, z point and builds the convex hull of these points with `scipy.spatial.ConvexHull` (Qhull; Barber et al., 1996). The faces of the hull are triangles that sit on the sphere itself. Additionally, as no flat map is used, there is no seam at 0°/360° and no distortion at the poles.
 
-### 4. Finding the triangles the line passes through
 
-For each triangle and each cutoff, every corner is marked as above or below the cutoff. If all three corners are on the same side, the line does not pass through that triangle and it is skipped. Otherwise, exactly two edges of the triangle cross the cutoff, and both are recorded.
+s removes 83 to 99% of the pins in the test files and greatly reduces the run time. A margin below the lowest threshold is kept, as every contour line runs between a pin above and a pin below the threshold. No upper limit is applied, as it removed only 0 to 7% of pins and risked removing pins next to the line.
 
-### 5. Joining the pieces and starting new lines
 
-This step (`connect_line_segments`) turns the crossed edges into ordered lines. Each crossing triangle links its two crossed edges, and neighbouring triangles share an edge. The code walks from triangle to triangle through shared edges until it returns to its start, which closes one loop. Any crossed edges left over must belong to a separate line, so a new loop is started, and this repeats until every edge is used. As a result, normal and reversed poles produce two separate loops without the number of regions being given in advance (Figure 2). Further, the order comes from which triangles touch, not from distances or bearings, so curved shapes are joined correctly. An open line only occurs if too many pins were removed in step 2.
+### 4. Tracing the contours
 
-![Figure 2](figures/fig2_two_regions.png)
 
-*Figure 2. Two separate 95% loops traced on a two-region test file. Lower hemisphere solid, upper hemisphere dashed.*
+### 5. Converting, saving and plotting
 
-### 6. Placing the points
 
-On each crossed edge, the point is placed a fraction x = (cutoff - pdf_low) / (pdf_high - pdf_low) of the way from the lower pin to the higher pin, on the straight line between them, and then projected back onto the sphere. meander returns colatitude and longitude in radians. These are converted to degrees, saved to CSV (adapted from skyreader `_save_contours`, `plot.py` lines 887 to 918) and plotted with PmagPy (Tauxe et al., 2016).
+### 6. Testing against a known distribution
+
+
+
+
+## How the meander algorithm works
+
+
+### Triangulating the sphere
+
+
+### Finding the triangles the line passes through
+
+
+### Joining the pieces into lines
+
+
+### Placing the points
+
 
 ## Source and credit
 
-The contouring is done by meander v0.0.3 (Austin Schneider, IceCube; LGPL-3.0), installed with pip rather than copied, so this repository's BSD-3 licence is unaffected. IceCube uses the same function for neutrino confidence regions in skyreader v1.6.3 (`plot.py`, lines 339 and 362 to 366). The functions used are in `meander/contour_compute.py`:
+The contouring is done by meander v0.0.3 (Austin Schneider, IceCube; LGPL-3.0). IceCube uses the same function for neutrino confidence regions in skyreader v1.6.3 (`plot.py`, lines 339 and 362 to 366). The functions used are in `meander/contour_compute.py`:
 
-| Step | Function | Lines |
-|---|---|---|
-| Entry point | `spherical_contours` | 301 to 306 |
-| Triangulation | `_compute_spherical_simplices` | 193 to 197 |
-| Above/below check | `_simplex_intersections` | 96 to 109 |
-| Joining into loops | `connect_line_segments` | 4 to 69 |
-| Placing points | `_spherical_geodesic` | 125 to 135 |
-
-This work adds the percentage input, the pin removal step and the PmagPy plotting.
 
 ## Testing against a known answer
 
-The method was tested on a Fisher distribution (Fisher, 1953), whose contours are circles of exactly known radius. The pdf comes from `scipy.stats.vonmises_fisher` (Virtanen et al., 2020) and the true radius from the equations in PmagPy's `pmag.fshdev`. The test files and generator are in `data/`. The error of each point is its angle from the mean minus the true radius, so a positive bias means the line was drawn too large.
 
 | File | Regions | % | Pins | Mean error (°) | Max error (°) | Bias (°) |
 |---|---|---|---|---|---|---|
@@ -94,9 +120,8 @@ All lines were closed and the correct number of regions was found. The errors ar
 
 ## Limitations
 
-- One cutoff is shared across the sphere. With two regions, both together hold p, not p each.
 - Points are placed by linear interpolation, so accuracy is limited by the pin spacing.
-- Triangulating all 10^7 pins without the removal step is slow.
+- Triangulating all 10^7 pins without filtering is computationally expensive. With filtering, the step can still be slow but is an improvement.
 - The input must be equal-area; a regular latitude-longitude grid gives incorrect percentages.
 - A region only a few pins wide can break the removal step.
 
@@ -105,8 +130,6 @@ All lines were closed and the correct number of regions was found. The errors ar
 ```
 %pip install numpy pandas matplotlib meander pmagpy
 ```
-
-Open `meander_contouring.ipynb`, set the file path and `probability_levels`, then use Kernel → Restart & Run All. The outputs are the stereonet figure and `contours.csv` (probability, line, lat, lon). Tested with Python 3.14, meander 0.0.3 and PmagPy 4.6.0.
 
 ## References
 
@@ -119,6 +142,3 @@ Open `meander_contouring.ipynb`, set the file path and `probability_levels`, the
 - Tauxe, L., et al. (2016). PmagPy: Software package for paleomagnetic data analysis and a bridge to the Magnetics Information Consortium (MagIC) Database. *Geochemistry, Geophysics, Geosystems*, 17(6), 2450–2463.
 - Virtanen, P., et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272.
 
-## AI use
-
-Claude (Anthropic) was used to locate the relevant parts of the skyreader and meander source code, to help write and comment the notebook cells, and to build the Fisher test files. All results were checked against the exact test answer.
