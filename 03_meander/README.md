@@ -73,8 +73,8 @@ To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (`pdf >
 
 The remaining filtered points and all thresholds are passed to meander's `spherical_contours` in a single call, so the triangles are built only once. However, the meander algorithm requires points to be represented in radians, accounting for the change to colatitude. For each threshold, meander returns one closed loop of points per region. An example of this is shown in Figure 2, where a bimodal example was used with two threshold values (95% & 80%) (See how the meander algorithm works below)
 
-![Meander filter example](figures/Bimodal20%contour.png)
-*Figure 2. Example of Meander contouring two thresholds on a flat plane.*
+![Bimodal confidence contours](figures/bimodal_contour.png)
+*Figure 2. Confidence contours for a bimodal spherical distribution (`two_poles_data`).*
 
 
 ### 5. Converting, saving and plotting
