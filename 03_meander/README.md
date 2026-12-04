@@ -62,11 +62,11 @@ The goal was to have the user easily define the target confidence levels they wa
 Given the probability level, the respective pdf value must also be found (i.e., probability level (C% of 0.9 = pdf value of 0.004) To do this, the pdf values are sorted from highest to lowest and added up one at a time, starting from the highest pdf value (important for steps below to capture e.g. 90% not 10%). Each running total is divided by the sum of all pdf values, giving a fraction of the total probability (0 - 1). The threshold is the pdf value at which this fraction first reaches the confidence level, e.g. 0.9 for a 90% region. Every point with a pdf at or above the threshold lies inside the region.   
 
 ### 3. Filtering pins far from the line
-Due to the number of points and the algorithm used to interpolate and contour a single or multiple boundaries, the program is unnecessarily computationally expensive. Therefore, Filtering was implemented to remove pins outside a range surrounding the desired threshold. To accomplish this, pins with a pdf below 0.2 times the lowest threshold are removed before contouring. For a singular unimodal contour with a 95% confidence level pdf >= 0.1 * min(contour_levels) filters out 
+Due to the number of points and the algorithm used to interpolate and contour a single or multiple boundaries, the program is unnecessarily computationally expensive. Therefore, Filtering was implemented to remove pins outside a range surrounding the desired threshold. 
 
+To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (`pdf >= 0.1 * min(contour_levels)`) lie well outside every contour line and are removed. For a single region at the 95% confidence level(using 'example_data'), this removes 93.5% of the pins, so meander only triangulates about 1 in 45 of the original pins (see Figure 1). A margin below the threshold is kept, as each contour line runs between a pin above and a pin below the threshold. Further, removing pins above 1.2 times the highest threshold was also tested. This removed only an additional 3.9% of pins 97.4% in total (See Figure 1).
 
-
-s removes 83 to 99% of the pins in the test files and greatly reduces the run time. A margin below the lowest threshold is kept, as every contour line runs between a pin above and a pin below the threshold. No upper limit is applied, as it removed only 0 to 7% of pins and risked removing pins next to the line.
+![Uploading Screenshot 2026-12-05 at 1.15.39 am.png…]()
 
 
 ### 4. Tracing the contours
@@ -95,7 +95,7 @@ s removes 83 to 99% of the pins in the test files and greatly reduces the run ti
 ### Placing the points
 
 
-## Source and credit
+## Source and credibility 
 
 The contouring is done by meander v0.0.3 (Austin Schneider, IceCube; LGPL-3.0). IceCube uses the same function for neutrino confidence regions in skyreader v1.6.3 (`plot.py`, lines 339 and 362 to 366). The functions used are in `meander/contour_compute.py`:
 
