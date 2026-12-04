@@ -67,9 +67,13 @@ Due to the number of points and the algorithm used to interpolate and contour a 
 To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (`pdf >= 0.1 * min(contour_levels)`) lie well outside every contour line and are removed. For a single region at the 95% confidence level(using 'example_data'), this removes 93.5% of the pins, so meander only triangulates about 1 in 45 of the original pins (see Figure 1). A margin below the threshold is kept, as each contour line runs between a pin above and a pin below the threshold. Further, removing pins above 1.2 times the highest threshold was also tested. This removed only an additional 3.9% of pins 97.4% in total (See Figure 1).
 
 ![Meander filter example](figures/Meadner%20filter.png)
-
+*Figure 1. Effect of PDF threshold filtering on `example_data` at the 95% confidence level, comparing the lattice with pins retained after applying the lower cutoff and both lower and upper cutoffs.*
 
 ### 4. Tracing the contours
+
+The remaining filtered points and all thresholds are passed to meander's `spherical_contours` in a single call, so the triangles are built only once. However, the meander algorithm requires points to be represented in radians, accounting for the change to colatitude. For each threshold, meander returns one closed loop of points per region. An example of this is shown in Figure 2, where a bimodal example was used with two threshold values (95% & 80%) (See how the meander algorithm works below)
+
+
 
 
 ### 5. Converting, saving and plotting
