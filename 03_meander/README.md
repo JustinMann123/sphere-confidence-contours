@@ -66,7 +66,7 @@ Due to the number of points and the algorithm used to interpolate and contour a 
 
 To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (`pdf >= 0.1 * min(contour_levels)`) lie well outside every contour line and are removed. For a single region at the 95% confidence level(using 'example_data'), this removes 93.5% of the pins, so meander only triangulates about 1 in 45 of the original pins (see Figure 1). A margin below the threshold is kept, as each contour line runs between a pin above and a pin below the threshold. Further, removing pins above 1.2 times the highest threshold was also tested. This removed only an additional 3.9% of pins 97.4% in total (See Figure 1).
 
-![Uploading Screenshot 2026-12-05 at 1.15.39 am.png…]()
+![Meander filter example](figures/Meadner%20filter.png)
 
 
 ### 4. Tracing the contours
