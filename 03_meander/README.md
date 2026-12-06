@@ -2,12 +2,12 @@
 
 ## Summary
 
-Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions are therefore not restricted to circles. They may be elongated or curved, cover a pole, cross the 0°/360° longitude boundary, or split into separate parts such as normal and reversed polarity. This work develops and tests the final step of that workflow, which traces the boundary of each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on average 0.007° from the true line with 100,000 points, and 0.003° with 1,000,000 points. Further, the region it enclosed held 95.00% of the probability, with only 4 of 1,000,000 points lying between the traced and true lines. In comparison, polar angle sorting placed the line on average 0.37° inside the true boundary, while the flat projection matched meander but depended on the choice of projection centre. The final lines are plotted on a PmagPy stereonet and saved as latitude and longitude.
+Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions are therefore not restricted to circles. They may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow of that workflow, which traces the boundary of each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on test results...... 
 
 
 ## What we have and what we need
 
-### What we have
+### What we have 
 
 The confidence region is defined in the following steps (Heslop and Roberts, in prep.):
 
@@ -111,7 +111,7 @@ Figure 3: Visual test to demonstrate working code by comparing range of points a
 
 ## Source and credibility 
 
-The contouring algorithm used: meander v0.0.3 (Austin Schneider, IceCube; LGPL-3.0). It was identified that meander v0.0.3 was utilised by the IceCube Neutrino Observatory GitHub (https://github.com/icecube)  for neutrino confidence regions in skyreader v1.6.3 (`plot.py`, lines 339 and 362 to 366). 
+The contouring algorithm used: meander v0.0.3 (Austin Schneider, IceCube; LGPL-3.0). It was identified that meander v0.0.3 was utilised by the IceCube Neutrino Observatory GitHub (https://github.com/icecube) for neutrino confidence regions in skyreader v1.6.3 (`plot.py`, lines 339 and 362 to 366). While no individual paper of reference has been made by reviewing the source code and use cases of the algorithm, we believe this is a credible source. 
 
 ## Limitations
 
