@@ -84,7 +84,7 @@ To test the accuracy of the code, two tests were implemented, both visual and qu
 **Test 1** 
 Using the same plotting functions and processes mentioned above, we were able to compare the two contours on a stereonet. To achieve a known simple contour, we gathered a range of pdf points within 1% of the earlier defined probability levels ((pdf_all >= 0.99 * probability levels eg 0.8, 0.9) & (pdf_all <= 1.01 * probability levels eg 0.8, 0.9)). The resulting pdf points and their respective lat and lon were plotted as individual points (scatter) against the contour line produced from the meander. Comparing the two, we determined that the two contours followed each other closely around its whole length, showing no visible gaps as seen in Figure 3. 
 
-![Visual_test_meander](03_meander/figures/Visual_test_meander.png)
+![Visual_test_meander](figures/Visual_test_meander.png)
 ** Figure 3: Visual test to demonstrate working code by comparing range of points and meander contours for 80% & 95% thresholds. Data used (Bimodal_data). 
 
 
