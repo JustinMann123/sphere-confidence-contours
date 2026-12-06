@@ -2,7 +2,7 @@
 ![Add files via upload](figures/meandering_traingles.png)
 ## Summary
 
-Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions are therefore not restricted to circles. They may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow of that workflow, which traces the boundary of each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on  ..... write up test results...... 
+Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow. The goal is to find the boundary can contour each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on  ..... write up test results...... 
 
 
 ## What we have and what we need
@@ -19,6 +19,8 @@ The confidence region is defined in the following steps (Heslop and Roberts, in 
 6. Sort the probability masses into descending order, and sort the f_VGP values into the same order.
 7. Find the index, i, where the cumulative sum of the probability mass reaches C/100. The sorted f_VGP value at index i is the pdf threshold of the C% confidence region.
 
+(To be supplied by Heslop)
+
 The result is the latitude, longitude and a probability density function at every point, and a threshold for each confidence level.
 
 ### What we need
@@ -33,11 +35,7 @@ To be able to plot one or many defined confidence regions, the boundary must be 
 4. interpolate the exact boundary between points
 5. return latitude and longitude that PmagPy can plot on a stereonet. 
    
-## Method overview
 
-*Figure 1. Workflow. Percentages are converted to cutoffs, pins far from the cutoffs are removed, the remaining pins are triangulated on the sphere, the contour is traced through the triangles; and the lines are plotted on a stereonet.*
-
-Each step is described below in the order it runs.
 
 ## How it works
 
