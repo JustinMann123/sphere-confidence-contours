@@ -6,7 +6,7 @@ Python code for drawing confidence region contours (for example, the 95% region)
 
 ## Background
 
-*To do: write 3 to 4 sentences here. Suggested points: what a confidence region is; why palaeomagnetic distributions are on a sphere (directions and poles); why simple methods struggle on a sphere (the 0/360 line, the poles, and distributions with two separate regions).*
+* Each file .... read the individual README for in-depth information.....
 
 ## Methods in this repository
 
@@ -14,24 +14,21 @@ Each method has its own folder with a notebook, a short README and figures. The 
 
 | Folder | Method | Handles two regions? | Works anywhere on the sphere? | Notes |
 |---|---|---|---|---|
-| [01_polar angle sorting | polar angle sorting | *NO* | *NO* | *to fill* |
-| [02_polar angle sorting | polar angle sorting, split into two halves | *YES* | *NO* | *to fill* |
-| [03_planar projection triangulation contouring | Marching triangles | *YES* | *YES* | *to fill* |
-| 04_meandering triangles | meander (final method) | *YES* | *YES* | *to fill* |
+| [01_polar angle sorting | polar angle sorting | *NO* | *NO* 
+| [02_stereographic_projection | Marching triangles | *YES* | *YES* 
+| [03_meandering triangles | meander (final method) | *YES* | *YES* 
 
 ## Repository layout
 
 ```
 sphere-confidence-contours/
 ├── README.md                     overview (this file)
-├── data/                         test data shared by every method
-│   ├── make_test_data.py         script for making your own test data (David verified)  
-│   ├── bimodal_A.txt
-│   └── bimodal_B.txt
-├── 01_ship_and_bearing/
-├── 02_ship_and_bearing_split/
-├── 03_marching_triangles/
-└── 04_meander/
+├── data/                                 
+│   ├── Unimodal_data.txt
+│   └── Bimodal_data.txt
+├── 01_polar angle sorting/
+├── 02_stereographic_projection/
+└── 03_meandering triangles/
 ```
 
 ## What you need
@@ -42,21 +39,6 @@ Python 3 with numpy, matplotlib and meander. PmagPy is also needed for the stere
 %pip install numpy matplotlib meander pmagpy
 ```
 
-
-## Test data
-
-The `data` folder contains two example files. Each is a Fibonacci lattice of 100,000 equal-area points on a sphere, with three columns: latitude (degrees), longitude (degrees) and probability density (pdf). The pdf values come from a mix of two oval (Kent) distributions.
-
-| File | Description | Settings used (centre lat, centre lon, kappa, beta, stretch bearing, weight) |
-|---|---|---|
-| `bimodal_A.txt` | one region near each pole, similar to normal and reversed polarity data | `[84.2, 35.9, 29.3, 5.9, 23.1, 0.56]` and `[-75.0, 189.3, 23.2, 7.0, 56.2, 0.44]` |
-| `bimodal_B.txt` | two regions in the same part of the sphere, both crossing the 0/360 longitude line | `[-13.9, 18.6, 35.0, 7.0, 15.9, 0.66]` and `[24.5, 347.2, 88.5, 17.7, 159.8, 0.34]` |
-
-To download a single file, click on it and then click the **Download raw file** button.
-
-### Making your own test data
-
-`data/make_test_data.py` makes a new test file with your own settings: the number of points, and the position, size, shape and weight of each region. Change the settings at the top of the script and run it, or paste it into a Jupyter cell. Entering the settings in the table above recreates the two example files exactly.
 
 ## References
 - Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
@@ -77,13 +59,11 @@ Claude, a large language model developed by Anthropic (Anthropic, 2026), was use
 
 - **Test data:** Claude generated the synthetic test datasets and wrote `Bimodal_data`, which builds a Fibonacci lattice and scores it with two separate confidence regions 
 
-- **01 Polar angle sorting (included two atempts)
-- **02 
-- **03 meander:** Claude was used to explain the IceCube project and its source code. I also got it to provide parts of code for the contouring steps. Further, Assitance with understanding the IceCube skyreader code that the cutoff calculation is adapted from.
+- **01 Polar angle sorting** - assisted in the generation of code that i was not able to figure out 
+- **02 02_stereographic_projection** - assisted in the generation of code that i was not able to figure out 
+- **03 meander:** Claude was used to explain the IceCube project and its source code, as well as point out the code implmented by them to use with meander so i could copy and implemted it on my project . It was also used to adapt parts of the code that I could not figure out. 
   
 - **Plotting:** Claude was used in conjunction with Heslop, D. (2026). *PmagPylot to determine the most suitable plotting to integrate with PYMAGpy. 
-
-
 
 ## Licence
 
