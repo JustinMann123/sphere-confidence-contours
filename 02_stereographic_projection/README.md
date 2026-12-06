@@ -1,6 +1,8 @@
 # 02 Stereographic projection contouring
 
-This folder holds the second approach: the sphere is flattened onto a plane, contoured with matplotlib, and the contour lines are then wrapped back onto the sphere. It gives results that match the final method, but it depends on choosing a suitable centre point for the projection. The final method is in `03_meander`.
+
+
+This folder holds the second approach: the sphere is flattened onto a plane, contoured with matplotlib's tricontour algorithm. The contour lines lat lon are sampled and wrapped back onto the sphere. 
 
 ## Method
 
@@ -12,19 +14,9 @@ This folder holds the second approach: the sphere is flattened onto a plane, con
 6. **Plotting.** The lines are plotted on an equal-area net with PmagPy (Tauxe et al., 2016), as in the other folders.
 
 ## Choice of projection
+There are three choices of projections that can be used, each with a varying result of accuracy (depending on the pins' results?)
 
-Any projection can be used as long as it can be reversed exactly and does not tear the sphere through a region. Six projections were tested on a 10^5-point test file and compared with meander:
-
-| Projection | Result |
-|---|---|
-| Stereographic | closed lines; same triangles as meander; biggest difference 0.002° |
-| Azimuthal equidistant | closed lines; biggest difference 0.025° |
-| Lambert azimuthal equal-area | closed lines; biggest difference 0.041° |
-| Orthographic | half of each region missing |
-| Plain latitude and longitude | lines cut open at the edge of the map, up to 25° off |
-| Mercator | lines cut open at the edge of the map, up to 15° off |
-
-The stereographic projection was chosen because it keeps circles on the sphere as circles on the plane. As the triangulation depends only on circles drawn through the points, it produces the same triangles as triangulating directly on the sphere.
+The stereographic projection was chosen because it keeps circles on the sphere as circles on the plane. 
 
 ## Choosing the centre
 
