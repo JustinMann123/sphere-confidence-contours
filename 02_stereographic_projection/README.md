@@ -1,5 +1,6 @@
 # 02 Stereographic projection contouring
 
+![Add files via upload](figures/Stere_proj.png)
 
 
 This folder holds the second approach: the sphere is flattened onto a plane, contoured with matplotlib's tricontour algorithm. The contour lines lat lon are sampled and wrapped back onto the sphere. 
