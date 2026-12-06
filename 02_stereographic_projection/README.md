@@ -80,6 +80,6 @@ TBC
 
 
 ## References
-
+- Heslop, D. (2026). PmagPylot. https://github.com/dave-heslop74/PmagPylot
 - IceCube Collaboration (WIPAC). skyreader v1.6.3. https://github.com/icecube/skyreader
 - Tauxe, L., et al. (2016). PmagPy: Software package for paleomagnetic data analysis and a bridge to the Magnetics Information Consortium (MagIC) Database. *Geochemistry, Geophysics, Geosystems*, 17(6), 2450–2463.
