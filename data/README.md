@@ -3,6 +3,8 @@
 This folder holds the example data sets used by every method in this repository.
 ## files used 
  Unimodal_data.txt: a distribution with a single region (one peak) - David's example_data
+
+ 
  Bimodal_data.txt: a distribution with two separate regions - AI-generated 
 
 ## Format
