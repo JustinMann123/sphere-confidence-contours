@@ -2,7 +2,7 @@
 
 Python code for drawing confidence region contours (for example, the 95% region) of a probability distribution on a sphere, with a focus on palaeomagnetic directions and poles.
 
-![Example contours](04_meander/figures/example_contours.png)
+
 
 ## Background
 
@@ -58,15 +58,9 @@ To download a single file, click on it and then click the **Download raw file** 
 
 `data/make_test_data.py` makes a new test file with your own settings: the number of points, and the position, size, shape and weight of each region. Change the settings at the top of the script and run it, or paste it into a Jupyter cell. Entering the settings in the table above recreates the two example files exactly.
 
-## Limitations
-
-*To do: list the main limitations, for example, how the point spacing limits accuracy, and any assumptions about the input data.*
-
 ## References
 - Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
-- González, Á. (2010). Measurement of areas on a sphere using Fibonacci and latitude–longitude lattices. *Mathematical Geosciences*, 42, 49–64. https://doi.org/10.1007/s11004-009-9257-x
-- Heslop, D. (2026). *PmagPylot* [Knowledge base]. GitHub. https://github.com/dave-heslop74/PmagPylot (commit e0415cd, accessed 17 November 2026)
-- Kent, J. T. (1982). The Fisher-Bingham distribution on the sphere. *Journal of the Royal Statistical Society: Series B*, 44(1), 71–80.
+- Heslop, D. (2026). *PmagPylot* [Knowledge base]. GitHub. https://github.com/dave-heslop74/PmagPylot
 - Schneider, A. (2019). *meander* (Version 0.0.3) [Computer software]. https://github.com/austinschneider/meander
 - Tauxe, L., Shaar, R., Jonestrask, L., Swanson-Hysell, N. L., Minnett, R., Koppers, A. A. P., Constable, C. G., Jarboe, N., Gaastra, K., & Fairchild, L. (2016). PmagPy: Software package for paleomagnetic data analysis and a bridge to the Magnetics Information Consortium (MagIC) Database. *Geochemistry, Geophysics, Geosystems*, 17. https://doi.org/10.1002/2016GC006307
 - WIPAC Developers. (2026). *skyreader* (Version 1.6.3) [Computer software]. IceCube Neutrino Observatory. https://github.com/icecube/skyreader
@@ -81,12 +75,11 @@ Supervisor: Dr David Heslop, Research School of Earth Sciences, The Australian N
 
 Claude, a large language model developed by Anthropic (Anthropic, 2026), was used throughout this project to assist with code, test data and documentation. All code was run, tested and checked by the author, and the author is responsible for all methods and results presented.
 
-- **Test data:** Claude generated the synthetic test datasets and wrote `data/#######.py`, which builds a Fibonacci lattice and scores it with one or more Kent distributions
+- **Test data:** Claude generated the synthetic test datasets and wrote `Bimodal_data`, which builds a Fibonacci lattice and scores it with two separate confidence regions 
 
-- **01 Ship and bearing
-- **02 Ship and bearing, split:** 
-- **03  
-- **04 meander:** Claude was used to explain the IceCube project and its source code. I also got it to provide parts of code for the contouring steps. Further, Assitance with understanding the IceCube skyreader code that the cutoff calculation is adapted from.
+- **01 Polar angle sorting (included two atempts)
+- **02 
+- **03 meander:** Claude was used to explain the IceCube project and its source code. I also got it to provide parts of code for the contouring steps. Further, Assitance with understanding the IceCube skyreader code that the cutoff calculation is adapted from.
   
 - **Plotting:** Claude was used in conjunction with Heslop, D. (2026). *PmagPylot to determine the most suitable plotting to integrate with PYMAGpy. 
 
