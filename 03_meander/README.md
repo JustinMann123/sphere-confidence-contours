@@ -4,13 +4,6 @@
 
 Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions are therefore not restricted to circles. They may be elongated or curved, cover a pole, cross the 0°/360° longitude boundary, or split into separate parts such as normal and reversed polarity. This work develops and tests the final step of that workflow, which traces the boundary of each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on average 0.007° from the true line with 100,000 points, and 0.003° with 1,000,000 points. Further, the region it enclosed held 95.00% of the probability, with only 4 of 1,000,000 points lying between the traced and true lines. In comparison, polar angle sorting placed the line on average 0.37° inside the true boundary, while the flat projection matched meander but depended on the choice of projection centre. The final lines are plotted on a PmagPy stereonet and saved as latitude and longitude.
 
-## Whats in this folder
-
-| File | What it is |
-|---|---|
-| [`meander_contouring.ipynb`](meander_contouring.ipynb) | The notebook: loads the data, finds the cutoffs, runs meander and plots the stereonet |
-| [`figures/`](figures/) | Figures used in this README |
-| [`../data/`](../data/) | Test data and the Fisher test files |
 
 ## What we have and what we need
 
@@ -41,7 +34,6 @@ To be able to plot one or many defined confidence regions, the boundary must be 
 5. return latitude and longitude that PmagPy can plot on a stereonet. 
    
 ## Method overview
-
 
 *Figure 1. Workflow. Percentages are converted to cutoffs, pins far from the cutoffs are removed, the remaining pins are triangulated on the sphere, the contour is traced through the triangles; and the lines are plotted on a stereonet.*
 
@@ -81,10 +73,17 @@ To use the Spherical_contours function of the meander algorithm, we must first t
 
 For each threshold, meander returns one array per loop. Each array contains the points along that loop in order, with the last point repeating the first so the loop is closed. Each point is then converted back into latitude and longitude or inclination and declination. The points are stored by confidence level and loop, and saved with the columns probability, loop, latitude and longitude. 
 
-**Plotting.** 
+**Plotting.** All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty equal-area net is drawn with ipmag.plot_net, and each contour point is projected onto the net with pmag.dimap, with longitude passed as declination and latitude as inclination. As the points from meander are already in order, each loop is drawn by joining consecutive points. Points in the lower hemisphere are drawn solid and those in the upper hemisphere dashed. The plotting code was written with the assistance of Claude (Anthropic), guided by PmagPylot (Heslop, 2026).
 
 
 ### 6. Testing against a known distribution
+
+To test the accuracy of the code, two tests were implemented, both visual and quantitative. The visual test aimed to act as a quick verification by comparing a known contour to the one created by meander, while the quantitative test aimed to compare the number of pins or points inside a single confidence region (95%). By defining the total points (each representing an equal area) within the confidence region contoured by the meander algorithm vs. the number of an exactly known Fisher distribution
+
+
+**Test 1** 
+Using the same plotting functions and processes mentioned above, we were able to compare the two contours on a stereonet. To achieve a known simple contour, we gathered a range of pdf points within 1% of the earlier defined probability levels ((pdf_all >= 0.99 * probability levels eg 0.8, 0.9) & (pdf_all <= 1.01 * probability levels eg 0.8, 0.9)). The resulting pdf points and their respective lat and lon were plotted as individual points (scatter) against the contour line produced from the meander. Comparing the two, we determined that the two contours followed each other closely around its whole length, showing no visible gaps as seen in Figure 3. 
+
 
 
 ## How the meander algorithm works
