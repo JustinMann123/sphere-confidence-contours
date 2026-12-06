@@ -67,14 +67,14 @@ Due to the number of points and the algorithm used to interpolate and contour a 
 To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (`pdf >= 0.1 * min(contour_levels)`) lie well outside every contour line and are removed. For a single region at the 95% confidence level(using 'example_data'), this removes 93.5% of the pins, so meander only triangulates about 1 in 45 of the original pins (see Figure 1). A margin below the threshold is kept, as each contour line runs between a pin above and a pin below the threshold. Further, removing pins above 1.2 times the highest threshold was also tested. This removed only an additional 3.9% of pins 97.4% in total (See Figure 1).
 
 ![Meander filter example](figures/Meadner%20filter.png)
-*Figure 1. Effect of PDF threshold filtering on `example_data` at the 95% confidence level, comparing the lattice with pins retained after applying the lower cutoff and both lower and upper cutoffs.*
+*Figure 1. Effect of PDF threshold filtering on `unimodal_data` at the 95% confidence level, comparing the lattice with pins retained after applying the lower cutoff and both lower and upper cutoffs.*
 
 ### 4. Tracing the contours
 To use the Spherical_contours function of the meander algorithm, we must first transform the lat and lon to radians, accounting for the colatitude as well. From here, the remaining and newly transformed filtered points (Theta, phi and pdf) and the desired thresholds are passed to meander's spherical_contours algorithm. By doing this we build all the triangles once to spare any computational expense. By performing a linear interpolation, Meander returns one closed loop of points on the contour line (for each region and threshold). An example of this is shown in Figure 2, where a bimodal example was used with two threshold values (95% & 80%) (See a more detailed version how the meander algorithm works below)
 
 ![Bimodal contour on a plane](figures/Bimodal%20contour.png)
 
-*Figure 2. Confidence contours for a bimodal spherical distribution (two_poles_data).*
+*Figure 2. Confidence contours for a bimodal spherical distribution (bimodal_data).*
 
 
 ### 5. Converting back and plotting 
