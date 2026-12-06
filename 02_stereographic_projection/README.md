@@ -67,11 +67,11 @@ The stereographic projection was chosen because it keeps circles on the sphere a
 
 ## Choosing the centre
 
-The point opposite the centre is sent to infinity, so the centre must be placed where the opposite side of the sphere holds no data. For a single region, the centre is placed on the peak. For two opposite regions, such as normal and reversed poles, it is placed on the equator, 90° from both. When the centre was placed opposite a region, the line was up to 2° off.
+The point opposite the centre is sent to infinity, so the centre must be placed where the opposite side of the sphere holds no data within the desired confidence region. 
 
 ## Results
 
-
+TBC 
 
 ## Limitations
 
