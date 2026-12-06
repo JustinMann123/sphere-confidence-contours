@@ -81,6 +81,5 @@ The point opposite the centre is sent to infinity, so the centre must be placed 
 
 ## References
 
-- Hunter, J. D. (2007). Matplotlib: a 2D graphics environment. *Computing in Science & Engineering*, 9(3), 90–95.
-- pyproj: Python interface to PROJ. https://pyproj4.github.io/pyproj/
+- IceCube Collaboration (WIPAC). skyreader v1.6.3. https://github.com/icecube/skyreader
 - Tauxe, L., et al. (2016). PmagPy: Software package for paleomagnetic data analysis and a bridge to the Magnetics Information Consortium (MagIC) Database. *Geochemistry, Geophysics, Geosystems*, 17(6), 2450–2463.
