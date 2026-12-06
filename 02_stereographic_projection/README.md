@@ -71,23 +71,13 @@ The point opposite the centre is sent to infinity, so the centre must be placed 
 
 ## Results
 
-When tested against a Fisher distribution with an exactly known contour (10^5 points, 95%), the mean error was 0.007° and the biggest error 0.018°, the same as meander. Further, with 10^6 points the stereographic lines lay within 0.0005° of meander's.
+
 
 ## Limitations
 
 - A centre point must be chosen so that no region lies near the opposite side of the sphere.
-- The stereographic projection enlarges areas strongly towards the edge of the plane, although shapes are preserved.
 - Triangle edges are straight on the plane rather than along the sphere, which adds a very small error.
 
-## Notebook
-
-| Notebook | What it does |
-|---|---|
-| `stereographic_projection_contouring.ipynb` | unwraps, contours and wraps back the data, then plots the contours |
-
-## Figures
-
-Figures produced by the notebook are in `figures/`.
 
 ## References
 
