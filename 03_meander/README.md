@@ -58,7 +58,8 @@ Given the probability level, the respective pdf value must also be found (i.e., 
 ### 3. Filtering pins far from the line
 Due to the number of points and the algorithm used to interpolate and contour a single or multiple boundaries, the program is unnecessarily computationally expensive. Therefore, Filtering was implemented to remove pins outside a range surrounding the desired threshold. 
 
-To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (`pdf >= 0.1 * min(contour_levels)`) lie well outside every contour line and are removed. For a single region at the 95% confidence level(using 'example_data'), this removes 93.5% of the pins, so meander only triangulates about 1 in 45 of the original pins (see Figure 1). A margin below the threshold is kept, as each contour line runs between a pin above and a pin below the threshold. Further, removing pins above 1.2 times the highest threshold was also tested. This removed only an additional 3.9% of pins 97.4% in total (See Figure 1).
+To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (pdf >= 0.2 * min(contour_levels)) lie well outside every contour line and are removed. For a two regions at the 95% and 80% confidence levels (using Bimodal_data), this removes 85.28777% of the pins, so meander only triangulates about 1 in 7 of the original pins (see Figure 1). A margin below the threshold is kept, as each contour line runs between a pin above and a pin below the threshold. Further, removing pins above 1.2 times the highest threshold was also tested. This removed only an additional 4.5% of pins 89.78885% in total (See Figure 1).
+
 
 ![Meander filter example](figures/Meadner%20filter.png)
 Figure 1. Effect of PDF threshold filtering on `unimodal_data` at the 95% confidence level, comparing the lattice with pins retained after applying the lower cutoff and both lower and upper cutoffs.
@@ -92,6 +93,10 @@ Figure 3: Visual test to demonstrate working code by comparing range of points a
 
 **Test 2** 
 
+**Test 3** 
+How computationally expensive is the script 
+
+
 
 ## How the meander algorithm works
 This is a general breakdown of how the meander contour works, please reffer to source code for full breakdown (https://github.com/austinschneider/meander/blob/main/meander/contour_compute.py)
@@ -110,16 +115,13 @@ Claude (anthropic 2026) was used to assist with identifying where in the source 
 The next step involves scoring each point in the mesh. To do this, the code iterates through each triangle and registers each corner point. FOr each threshold that we defined in our script, the algorithm determines which points are above/below the level. For edges of the triangles above the threshold (within the eg 95% threshold) are scored 1 and lower scored 0. For triangles where the sum of points = 0 or 3, meaning all the points are below or above the threshold pdf value are ignored as the contour will not pass through that triangle. Only when the sum = 1 or 2 does the contour slice through that triangle. 
 
 ### Joining the pieces into lines
-For each triangle where a contour will pass through, a neighbouring triangle must also share a segment of said triangle.  
+For each triangle where a contour will pass through, an adjacent neighbouring triangle must also share a segment of said triangle.  Using a lookup dictionary, the algorithm indexes each shared segemnt. Starting at an arbitrary segment, the algorithm moves between shared segments until it reaches back at its starting point.  
 
 ### Placing the points
-
-
-## Testing results 
+At this point, each contour is ordered by a bunch of triangle segments that the contour will pass through. To determine exactly where the contour should pass through on that segment, the algorithm uses a linear interpolation to determine how far along the shared segments the threshold would lie.  The algorithm gives a three-level array, containing the  different target confidence levels: contours[0], contours[1]... Importantly, the next level returns a list of the same target confidence levels but, for a bimodal example, returns multiple contours of the same confidence level eg. contours[0] [0], contours[0] [1], contours[1] [0], contours[1] [1]... The final array returns the ordered (theta, phi) points along each single loop, ready for our plotting script.
 
 
 ## Source and credibility 
-
 The contouring algorithm used: meander v0.0.3 (Austin Schneider, IceCube; LGPL-3.0). It was identified that meander v0.0.3 was utilised by the IceCube Neutrino Observatory GitHub (https://github.com/icecube) for neutrino confidence regions in skyreader v1.6.3 (`plot.py`, lines 339 and 362 to 366). While no individual paper of reference has been made by reviewing the source code and use cases of the algorithm, we believe this is a credible source. 
 
 ## Limitations
