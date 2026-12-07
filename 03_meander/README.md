@@ -78,7 +78,7 @@ For each threshold, meander returns one array per loop. Each array contains the 
 
 **Plotting.** All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty stereonet net is drawn with ipmag.plot_net. Each contour point is projected onto the net with pmag.dimap, with longitude passed as declination and latitude as inclination. As the points from meander are already in order, each loop is drawn by joining consecutive points. Points in the lower hemisphere are drawn solid and those in the upper hemisphere dashed. The plotting code was written with the assistance of Claude (Anthropic), guided by PmagPylot (Heslop, 2026).
 ![Visual_test_meander](figures/meanderplot.png)
-*Figure 3:
+*Figure 3: Plot of the linearly interpolated points from the meander algorithm on a stereonet. Data used (Bimodal_data)*
 
 ### 6. Testing against a known distribution
 
