@@ -78,18 +78,18 @@ Figure 2. Confidence contours for a bimodal spherical distribution (bimodal_data
 For each threshold, meander returns one array per loop. Each array contains the points along that loop in order, with the last point repeating the first so the loop is closed. Each point is then converted back into latitude and longitude or inclination and declination. The points are stored by confidence level and loop, and saved with the columns probability, loop, latitude and longitude. 
 
 **Plotting.** All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty stereonet net is drawn with ipmag.plot_net. Each contour point is projected onto the net with pmag.dimap, with longitude passed as declination and latitude as inclination. As the points from meander are already in order, each loop is drawn by joining consecutive points. Points in the lower hemisphere are drawn solid and those in the upper hemisphere dashed. The plotting code was written with the assistance of Claude (Anthropic), guided by PmagPylot (Heslop, 2026).
-
-
+![Visual_test_meander](figures/Visual_test_meander.png)
+*Figure 3:
 ### 6. Testing against a known distribution
 
 To test the accuracy of the code, two tests were implemented, both visual and quantitative. The visual test aimed to act as a quick verification by comparing a known contour to the one created by meander, while the quantitative test aimed to compare the number of pins or points inside a single confidence region (95%). By defining the total points (each representing an equal area) within the confidence region contoured by the meander algorithm vs. the number of an exactly known Fisher distribution
 
 
 **Test 1** 
-Using the same plotting functions and processes mentioned above, we were able to compare the two contours on a stereonet. To achieve a known simple contour, we gathered a range of pdf points within 1% of the earlier defined probability levels ((pdf_all >= 0.99 * probability levels eg 0.8, 0.9) & (pdf_all <= 1.01 * probability levels eg 0.8, 0.9)). The resulting pdf points and their respective lat and lon were plotted as individual points (scatter) against the contour line produced from the meander. Comparing the two, we determined that the two contours followed each other closely around its whole length, showing no visible gaps as seen in Figure 3. 
+Using the same plotting functions and processes mentioned above, we were able to compare the two contours on a stereonet. To achieve a known simple contour, we gathered a range of pdf points within 1% of the earlier defined probability levels ((pdf_all >= 0.99 * probability levels eg 0.8, 0.9) & (pdf_all <= 1.01 * probability levels eg 0.8, 0.9)). The resulting pdf points and their respective lat and lon were plotted as individual points (scatter) against the contour line produced from the meander. Comparing the two, we determined that the two contours followed each other closely around its whole length, showing no visible gaps as seen in Figure 4. 
 
 ![Visual_test_meander](figures/Visual_test_meander.png)
-Figure 3: Visual test to demonstrate working code by comparing range of points and meander contours for 95% and 80% confidence levels. Data used (Bimodal_data). 
+Figure 4: Visual test to demonstrate working code by comparing range of points and meander contours for 95% and 80% confidence levels. Data used (Bimodal_data). 
 
 
 **Test 2** 
