@@ -1,6 +1,6 @@
 # 01 Polar angle sorting
 
-This folder holds the first approach used to trace confidence-region contours. It is kept to show how the final method developed, and is not recommended for use. The final method is in 03_meander.
+This folder holds the first approach used to trace confidence-region contours. It has two separate scripts. It is kept to show how the final method was developed and is not recommended for use. The final method is in 03_meander.
 
 ## Method
 
@@ -24,10 +24,11 @@ No testing was conducted
 
 ## Limitations
 
-- The line runs through the pins themselves, with no interpolation between them, so its accuracy is limited by the spacing of the lattice.
-- Can only contour one confidence region. (Note: it is possible to contour multiple, but not with the current script)
-- It only works for regions where every bearing from the centre crosses the boundary once i.e a crescent shape. Curved regions can be joined incorrectly or points missed.
-- The split version assumes each region lies within one hemisphere. A region that crosses the equator is cut in two.
-- The result depends on the width of the band of edge pins (1%).
+-The contour is drawn by joining pins that lie close to the threshold, with no interpolation between pins. Therefore, the accuracy is limited by the range set and the spacing between the pins.
+-Pins are selected within a band around the threshold. If the band is too narrow, parts of the line have no pins and gaps appear. A wide band will cause zig-zagging of the contour. 
+- Sorting by bearing from the peak assumes the line is crossed only once in every direction from the centre. Long, curved (e.g., crescent-shaped) or irregular regions break this assumption, and parts of the region will be cut off. 
+-The method has no way of telling which pins belong to which region.
+-  A distribution with two regions can not be drawn as only one peak pdf value os determind, so it cannot be represented by one sorted line.
+
 
 
