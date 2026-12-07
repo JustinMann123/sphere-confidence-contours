@@ -16,8 +16,8 @@ This folder holds the first approach used to trace confidence-region contours. I
 
 | Notebook | What it does |
 |---|---|
-| polar_angle_sorting_01.ipynb | one region |
-| polar_angle_sorting_02_split.ipynb | two regions: the lattice is split at the equator and each hemisphere gets its own centre point |
+| polar angle sorting01.ipynb | one region |
+| polar angle sorting02.ipynb | two regions: the lattice is split at the equator and each hemisphere gets its own centre point |
 
 ## Results
 No testing was conducted
