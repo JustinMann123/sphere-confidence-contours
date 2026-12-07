@@ -73,7 +73,7 @@ Tricontour returns each contour line as a set of points in flat x, y coordinates
 
 
 ### 5. Plotting
-All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty stereonet net is drawn with ipmag.plot_net. Each contour point is projected onto the net with pmag.dimap, with longitude = declination and latitude = inclination. Each loop is drawn by joining consecutive points. Points in the lower hemisphere are drawn solid and those in the upper hemisphere dashed. The plotting code was written with the assistance of Claude (Anthropic), guided by PmagPylot (Heslop, 2026).
+All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty stereonet net is drawn with ipmag.plot_net. Each contour point is projected onto the net with pmag.dimap, with longitude = declination and latitude = inclination. Each loop is drawn by joining consecutive points. Points in the lower hemisphere are drawn solid and those in the upper hemisphere dashed. The plotting code was written with the assistance of Claude (Anthropic), guided by PmagPylot (Heslop, 2026) (See figure 2).
 
 
 
@@ -81,7 +81,12 @@ All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty
 
 The point opposite the centre is sent to infinity, so the centre must be placed where the opposite side of the sphere holds no data within the desired confidence region. 
 
-## Results
+**Test 1** 
+Using the same plotting functions and processes mentioned above, we were able to compare the two contours on a stereonet. To achieve a known simple contour, we gathered a range of pdf points within 1% of the earlier defined probability levels ((pdf_all >= 0.99 * probability levels  0.8, 0.95) & (pdf_all <= 1.01 * probability levels 0.8, 0.95)). The resulting pdf points and their respective lat and lon were plotted as individual points (scatter) against the contour line produced from the meander. Comparing the two, we determined that the two contours followed each other closely around its whole length, showing no visible gaps as seen in Figure 2. 
+
+![Visual_test_meander](figures/Visual_test_meander.png)
+Figure 3: Visual test to demonstrate working code by comparing range of points and meander contours for 95% and 80% confidence levels. Data used (Bimodal_data). 
+
 
 
 
