@@ -83,6 +83,9 @@ All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty
 
 The point opposite the centre is sent to infinity, so the centre must be placed where the opposite side of the sphere holds no data within the desired confidence region. 
 
+## Testing
+
+
 **Test 1** 
 Using the same plotting functions and processes mentioned above, we were able to compare the two contours on a stereonet. To achieve a known simple contour, we gathered a range of pdf points within 1% of the earlier defined probability levels ((pdf_all >= 0.99 * probability levels  0.8, 0.95) & (pdf_all <= 1.01 * probability levels 0.8, 0.95)). The resulting pdf points and their respective lat and lon were plotted as individual points (scatter) against the contour line produced from the meander. Comparing the two, we determined that the two contours followed each other closely around its whole length, showing no visible gaps as seen in Figure 2. 
 
