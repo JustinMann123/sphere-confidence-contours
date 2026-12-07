@@ -25,7 +25,8 @@ No testing was conducted
 ## Limitations
 
 - The line runs through the pins themselves, with no interpolation between them, so its accuracy is limited by the spacing of the lattice.
-- It only works for regions where every bearing from the centre crosses the boundary once. Curved regions can be joined incorrectly.
+- Can only contour one confidence region. (Note: it is possible to contour multiple, but not with the current script)
+- It only works for regions where every bearing from the centre crosses the boundary once i.e a crescent shape. Curved regions can be joined incorrectly or points missed.
 - The split version assumes each region lies within one hemisphere. A region that crosses the equator is cut in two.
 - The result depends on the width of the band of edge pins (1%).
 
