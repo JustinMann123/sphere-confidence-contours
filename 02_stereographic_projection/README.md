@@ -64,7 +64,7 @@ The remaining pins are then unwrapped onto a flat plane, in this case, with a st
 
 ![Add files via upload](figures/stere_filt_cont.png)
 
-*Figure 1. Effect of filtering on `Bimodal_data` and contouring with tricontour shown in red at the 95% and 80% confidence levels. Plot shown on a stereographic projection centred at 0 latitude, 100 longitude.*
+*Figure 1. Effect of filtering on `Bimodal_data` and contouring with tricontour shown in red at the 95% and 80% confidence levels. Plot shown on a stereographic projection centred at 0 latitude, 100 longitude. Data used (Bimodal_data)*
 
 ### 4. Sampling the tricontour lat/lon 
 
@@ -77,7 +77,7 @@ All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty
 
 ![Add files via upload](figures/plot_stere.png)
 
-*Figure 2. plotting 
+*Figure 2. Plotting the sampled tricontour lat/lon on a stereonet. Data used (Bimodal_data)*
 
 ## Choosing the centre
 
@@ -87,7 +87,7 @@ The point opposite the centre is sent to infinity, so the centre must be placed 
 Using the same plotting functions and processes mentioned above, we were able to compare the two contours on a stereonet. To achieve a known simple contour, we gathered a range of pdf points within 1% of the earlier defined probability levels ((pdf_all >= 0.99 * probability levels  0.8, 0.95) & (pdf_all <= 1.01 * probability levels 0.8, 0.95)). The resulting pdf points and their respective lat and lon were plotted as individual points (scatter) against the contour line produced from the meander. Comparing the two, we determined that the two contours followed each other closely around its whole length, showing no visible gaps as seen in Figure 2. 
 
 ![Add files via upload](figures/tricont_test.png)
-Figure 3: Visual test to demonstrate working code by comparing range of points and meander contours for 95% and 80% confidence levels. Data used (Bimodal_data). 
+Figure 3: Visual test to demonstrate working code by comparing range of points and Tricontour contours for 95% and 80% confidence levels. Data used (Bimodal_data). 
 
 
 
