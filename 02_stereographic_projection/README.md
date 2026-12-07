@@ -6,7 +6,11 @@
 This folder holds the second approach: the sphere is flattened onto a plane, contoured with matplotlib's tricontour algorithm. The contour lines lat lon are sampled and wrapped back onto the sphere. 
 
 ## Summary
-Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow. The goal is to find the boundary can contour each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on  ..... write up test results...... 
+Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow. The goal is to find the boundary can contour each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection (Stereographic & Tricontour contouring), and marching triangles (Meander contouring)directly on the sphere using the meander package. The stereographic & Tricontour approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. 
+
+
+## Introduction to Stereographic & Tricontour contouring
+
 
 ## What we have and what we need
 
@@ -72,10 +76,6 @@ Tricontour returns each contour line as a set of points in flat x, y coordinates
 All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty stereonet net is drawn with ipmag.plot_net. Each contour point is projected onto the net with pmag.dimap, with longitude = declination and latitude = inclination. Each loop is drawn by joining consecutive points. Points in the lower hemisphere are drawn solid and those in the upper hemisphere dashed. The plotting code was written with the assistance of Claude (Anthropic), guided by PmagPylot (Heslop, 2026).
 
 
-## Choice of projection
-There are three choices of projections that can be used, each with a varying result of accuracy (depending on the pins' results?)
-
-
 
 ## Choosing the centre
 
@@ -83,7 +83,7 @@ The point opposite the centre is sent to infinity, so the centre must be placed 
 
 ## Results
 
-TBD
+
 
 ## Limitations
 
