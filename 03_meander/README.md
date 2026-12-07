@@ -5,6 +5,10 @@
 Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow. The goal is to find the boundary can contour each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on  ..... write up test results...
 
 
+## Introduction to Meandering Triangles 
+
+
+
 ## What we have and what we need
 
 ### What we have 
@@ -90,16 +94,23 @@ Figure 3: Visual test to demonstrate working code by comparing range of points a
 
 
 ## How the meander algorithm works
+This is a general breakdown of how the meander contour works, please reffer to source code for full breakdown (https://github.com/austinschneider/meander/blob/main/meander/contour_compute.py)
 
+Claude (anthropic 2026) was used to assist with identifying where in the source code and how these steps take place.  
 
 ### Triangulating the sphere
+- The lattice points are fed into the algorithm and are converted to 3D positions on a unit sphere
+- (sample_points = [(np.cos(phi)*np.sin(theta), np.sin(phi)*np.sin(theta), np.cos(theta))
 
+- The next steps involve creating a mesh, often called a Delaunay triangulation. To achieve this, the triangulated mesh is created using SciPy's ConvexHull and hull.simplices. The resulting mesh covers the whole sphere with no gaps.
+- hull = scipy.spatial.ConvexHull(sample_points)
+    simplices = hull.simplices
 
 ### Finding the triangles the line passes through
-
+The next step involves scoring each point in the mesh. To do this, the code iterates through each triangle and registers each corner point. FOr each threshold that we defined in our script, the algorithm determines which points are above/below the level. For edges of the triangles above the threshold (within the eg 95% threshold) are scored 1 and lower scored 0. For triangles where the sum of points = 0 or 3, meaning all the points are below or above the threshold pdf value are ignored as the contour will not pass through that triangle. Only when the sum = 1 or 2 does the contour slice through that triangle. 
 
 ### Joining the pieces into lines
-
+For each triangle where a contour will pass through, a neighbouring triangle must also share a segment of said triangle.  
 
 ### Placing the points
 
@@ -116,6 +127,10 @@ The contouring algorithm used: meander v0.0.3 (Austin Schneider, IceCube; LGPL-3
 - Points are placed by linear interpolation, so accuracy is limited by the pin spacing.
 - Triangulating all 10^7 pins without filtering is computationally expensive. With filtering, the step can still be slow but is an improvement.
 - A region only a few pins wide can break the removal step.
+
+## Final recommendation
+
+
 
 ## How to run
 
