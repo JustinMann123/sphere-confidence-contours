@@ -99,6 +99,8 @@ Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determin
 
 Table 1: Table showing the % of time and peak memory required to run the script.
 
+ **Computational expense test results**
+The full execution of the contouring script reached a peak memory of 1251MB MB, with the two main bottlenecks being the importing of the dataset and the Tricotour algorithm. The algorithm took up 45.3% of the time required to run, with a peak memory of 603 MB. This is comparable to that of the 03_meander and the meandering triangles algorithm, with a peak of 639MB. 
 
 ## Limitations
 - The stereographic projection of a sphere makes the antipode infinity, and the area around it is stretched over very large distances on the plane. Therefore, the centre must be chosen by hand so that no data or contour lies near the antipode. 
