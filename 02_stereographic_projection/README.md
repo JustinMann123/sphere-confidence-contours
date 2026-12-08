@@ -93,9 +93,13 @@ Using the same plotting functions and processes mentioned above, we were able to
 Figure 3: Visual test to demonstrate working code by comparing range of points and Tricontour contours for 95% and 80% confidence levels. Data used (Bimodal_data). 
 
 **Computational expense test**
-Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determine the percetge of time and memory required to run the contour script on the Bimodal_data. These results not only will be consodered as apart of the final choice but also to be used a method for testing furhter optimization. (Note: Claude 5.5 Anthropic wrote the testing script)
+Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determine the percetge of time and memory required to run the contour script on the Bimodal_data. These results not only will be considered as apart of the final determination of which script will be used, but also to be used a method for testing further optimisation. (Note: Claude 5.5 Anthropic wrote the testing script)
+
+![Add files via upload](figures/planar_comp_report.png)
 
 Table 1: Table showing the % of time and peak memory required to run the script.
+
+
 ## Limitations
 - The stereographic projection of a sphere makes the antipode infinity, and the area around it is stretched over very large distances on the plane. Therefore, the centre must be chosen by hand so that no data or contour lies near the antipode. 
 
