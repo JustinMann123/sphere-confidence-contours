@@ -97,7 +97,8 @@ Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determin
 
 
 ![Visual_test_meander](figures/meander_comp_test.png)
-Table 1: 
+
+Table 1: Table 1: Table showing the % of time and peak memory required to run the script.
 
 
 ## How the meander algorithm works
