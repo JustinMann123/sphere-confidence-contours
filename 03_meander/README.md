@@ -130,7 +130,7 @@ The contouring algorithm used: meander v0.0.3 (Austin Schneider, IceCube; LGPL-3
 
 - Points are placed by linear interpolation, so accuracy is limited by the pin spacing.
 - Triangulating all 10^7 pins without filtering is computationally expensive. With filtering, the step can still be slow but is an improvement.
-- A region only a few pins wide can break the removal step.
+- A region only a few pins wide can break the Filtering step.
 
 ## Final recommendation
 
