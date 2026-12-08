@@ -7,7 +7,8 @@ Confidence regions for palaeomagnetic data can be built from any user-defined di
 
 ## Introduction to Meandering Triangles 
 
-
+The meandering triangles approach aims to trace the boundaries of any distribution set out by the approach outlined by (Heslop and Roberts, in prep.) 
+Following these methods, this approach aims to be able to plot contour lines for both direction and pole space, with five main aims: to trace closed lines at the threshold for any confidence level, find any number of separate regions, work at the poles and across 0°/360°, interpolate the exact boundary between points, and finally return latitude and longitude that PmagPy can plot on a stereonet. By using the meandering triangle approach set out by Schneider, 2019). This algorithm works directly on the surface of the sphere so that no projection is required. On the sphere, a gridded triangular mesh similar to that of a Delaunay triangulation is created. Each triangle with corners both above and below the threshold must contain part of the contour, and the points where the contour crosses its edges are found by linear interpolation between the pdf values of the pins. The result of the algorithm returns a list for each of the designated confidence levels and what region (bimodal, for example) and an entry and exit location (where the contour will be plotted in radians) on each triangle. With this, we can plot each contour on a stereonet. 
 
 ## What we have and what we need
 
@@ -148,9 +149,9 @@ The contouring algorithm used: meander v0.0.3 (Austin Schneider, IceCube; LGPL-3
 
 ## References
 
-- Heslop, D. (2026). PmagPylot. https://github.com/dave-heslop74/PmagPylot
+- Heslop, (2026). PmagPylot. https://github.com/dave-heslop74/PmagPylot
 - IceCube Collaboration (WIPAC). skyreader v1.6.3. https://github.com/icecube/skyreader
-- Schneider, A. meander v0.0.3. https://github.com/austinschneider/meander
-- Tauxe, L., et al. (2016). PmagPy: Software package for paleomagnetic data analysis and a bridge to the Magnetics Information Consortium (MagIC) Database. *Geochemistry, Geophysics, Geosystems*, 17(6), 2450–2463.
+- Schneider, (2019) meander v0.0.3. https://github.com/austinschneider/meander
+- Tauxe, et al.(2016). PmagPy: Software package for paleomagnetic data analysis and a bridge to the Magnetics Information Consortium (MagIC) Database. *Geochemistry, Geophysics, Geosystems*, 17(6), 2450–2463.
 
 
