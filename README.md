@@ -6,7 +6,7 @@ Python code for drawing confidence region contours (for example, the 95% region)
 
 ## Background
 
-* Each file .... read the individual README for in-depth information.....
+* Each file contains a designated README with all the relevant information, such as the methods used, testing, results, limitations, and a final recommendation. Additionally, each of the methods contains the final .ipynb as well as the .ipynb script used to determine the computational expense. 
 
 ## Methods in this repository
 
