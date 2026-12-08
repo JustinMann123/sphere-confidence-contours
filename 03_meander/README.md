@@ -101,6 +101,9 @@ Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determin
 Table 1: Table 1: Table showing the % of time and peak memory required to run the script.
 
 
+**Computational expense test results**
+The full execution of the contouring script reached a peak memory of 1606 MB, with the two main bottlenecks being the importing of the dataset and the tricontour algorithm. The algorithm took up 82.0% of the time required to run, with a peak memory of 639 MB. This is comparable to that of the 02_stereographic_projection and the tricontout algortihm, with a peak of 603MB. 
+
 ## How the meander algorithm works
 This is a general breakdown of how the meander contour works, please reffer to source code for full breakdown (https://github.com/austinschneider/meander/blob/main/meander/contour_compute.py)
 
