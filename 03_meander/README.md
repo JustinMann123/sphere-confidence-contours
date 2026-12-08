@@ -96,6 +96,8 @@ Using the same plotting functions and processes mentioned above, we were able to
 Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determine the percetge of time and memory required to run the contour script on the Bimodal_data. These results not only will be considered as apart of the final determination of which script will be used, but also to be used a method for testing further optimisation. (Note: Claude 5.5 Anthropic wrote the testing script)
 
 
+![Visual_test_meander](figures/meander_comp_test.png)
+Table 1: 
 
 
 ## How the meander algorithm works
