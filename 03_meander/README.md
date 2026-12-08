@@ -92,7 +92,10 @@ Using the same plotting functions and processes mentioned above, we were able to
 *Figure 4: Visual test to demonstrate working code by comparing range of points and meander contours for 95% and 80% confidence levels. Data used (Bimodal_data)*
 
 
-**Test 2** 
+**Computational expense test**
+Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determine the percetge of time and memory required to run the contour script on the Bimodal_data. These results not only will be considered as apart of the final determination of which script will be used, but also to be used a method for testing further optimisation. (Note: Claude 5.5 Anthropic wrote the testing script)
+
+
 
 
 ## How the meander algorithm works
