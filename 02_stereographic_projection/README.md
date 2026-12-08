@@ -64,7 +64,7 @@ The remaining pins are then unwrapped onto a flat plane, in this case, with a st
 
 ![Add files via upload](figures/stere_filt_cont.png)
 
-*Figure 1. Effect of filtering on `Bimodal_data` and contouring with tricontour shown in red at the 95% and 80% confidence levels. Plot shown on a stereographic projection centred at 0 latitude, 100 longitude. Data used (Bimodal_data)*
+Figure 1. Effect of filtering on `Bimodal_data` and contouring with tricontour shown in red at the 95% and 80% confidence levels. Plot shown on a stereographic projection centred at 0 latitude, 100 longitude. Data used (Bimodal_data)
 
 ### 4. Sampling the tricontour lat/lon 
 
@@ -77,7 +77,7 @@ All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty
 
 ![Add files via upload](figures/plot_stere.png)
 
-*Figure 2. Plotting the sampled tricontour lat/lon on a stereonet. Data used (Bimodal_data)*
+Figure 2. Plotting the sampled tricontour lat/lon on a stereonet. Data used (Bimodal_data)
 
 ## Choosing the centre
 
@@ -92,14 +92,14 @@ Using the same plotting functions and processes mentioned above, we were able to
 ![Add files via upload](figures/tricont_test.png)
 Figure 3: Visual test to demonstrate working code by comparing range of points and Tricontour contours for 95% and 80% confidence levels. Data used (Bimodal_data). 
 
+**Computational expense test**
+Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determine the percetge of time and memory required to run the contour script on the Bimodal_data. These results not only will be consodered as apart of the final choice but also to be used a method for testing furhter optimization. (Note: Claude 5.5 Anthropic wrote the testing script)
 
-
-
+Table 1: Table showing the % of time and peak memory required to run the script.
 ## Limitations
+- The stereographic projection of a sphere makes the antipode infinity, and the area around it is stretched over very large distances on the plane. Therefore, the centre must be chosen by hand so that no data or contour lies near the antipode. 
 
-TBD 
-
-
+- The projection stretches the sphere more with distance from the centre, and this stretch is slightly uneven across each triangle. Because the contour is placed on a flat plane and wraps back onto a sphere, this will induce a small distortion. To be tested not sure if this is the case: testing of area will show?
 ## References
 - Heslop, D. (2026). PmagPylot. https://github.com/dave-heslop74/PmagPylot
 - IceCube Collaboration (WIPAC). skyreader v1.6.3. https://github.com/icecube/skyreader
