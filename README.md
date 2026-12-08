@@ -36,7 +36,7 @@ sphere-confidence-contours/
 Python 3 with numpy, matplotlib and meander. PmagPy is also needed for the stereonet plots.  Anything missing can be installed by running this line:
 
 ```
-%pip install numpy matplotlib meander pmagpy
+%pip install numpy matplotlib meander pmagpy pyproj 
 ```
 
 
