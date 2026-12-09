@@ -6,11 +6,12 @@
 This folder holds the second approach: the sphere is flattened onto a plane, contoured with matplotlib's tricontour algorithm. The contour lines lat lon are sampled and wrapped back onto the sphere. 
 
 ## Summary
-Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow. The goal is to find the boundary can contour each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection (Stereographic & Tricontour contouring), and marching triangles (Meander contouring)directly on the sphere using the meander package. The stereographic & Tricontour approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. 
+Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow. The goal is to find the boundary can contour each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection (Stereographic & Tricontour contouring), and marching triangles (Meander contouring)directly on the sphere using the meander package. The stereographic & Tricontour approach was adopted, as it works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. 
 
 
 ## Introduction to Stereographic & Tricontour contouring
 
+The stereographic projection approach aims to trace the same confidence region boundaries as the meandering triangles approach, by first flattening the sphere so that a standard two-dimensional contouring tool can be used. The pins are projected onto a flat plane using a stereographic projection, centred so that the point opposite the centre holds no data. The contour lines are then found using Matplotlib's tricontour function. First, the projected pins are joined into a mesh of triangles using a Delaunay triangulation. Each triangle with corners both above and below the threshold must contain part of the contour, and the points where the contour crosses its edges are found by linear interpolation between the pdf values of the pins, measured on the flat plane. These crossing points are then joined from one triangle to the next to form lines. As the plane has an outer edge, lines that reach it are left open, while lines inside close into loops. Each line is converted back to latitude and longitude by running the projection in reverse, and plotted on a stereonet.
 
 
 ## What we have and what we need
@@ -73,7 +74,7 @@ Tricontour returns each contour line as a set of points in flat x, y coordinates
 
 
 ### 5. Plotting
-All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty stereonet net is drawn with ipmag.plot_net. Each contour point is projected onto the net with pmag.dimap, with longitude = declination and latitude = inclination. Each loop is drawn by joining consecutive points. Points in the lower hemisphere are drawn solid and those in the upper hemisphere dashed. The plotting code was written with the assistance of Claude (Anthropic), guided by PmagPylot (Heslop, 2026) (See figure 2).
+All plotting uses tested functions from PmagPy (Tauxe L, et al. 2016). The empty stereonet net is drawn with ipmag.plot_net. Each contour point is projected onto the net with pmag.dimap, with longitude = declination and latitude = inclination. Points in the lower hemisphere are drawn solid and those in the upper hemisphere dashed. The plotting code was written with the assistance of Claude (Anthropic), guided by PmagPylot (Heslop, 2026) (See figure 2).
 
 ![Add files via upload](figures/plot_stere.png)
 
@@ -81,10 +82,10 @@ Figure 2. Plotting the sampled tricontour lat/lon on a stereonet. Data used (Bim
 
 ## Choosing the centre
 
-The point opposite the centre is sent to infinity, so the centre must be placed where the opposite side of the sphere holds no data within the desired confidence region. 
+The point opposite the centre, otherwise known as the antipode, is sent to infinity, so the centre must be placed where the opposite side of the sphere holds no data within the desired confidence region, therefore requiring user checking. 
 
 ## Testing
-To test the accuracy of the code, two tests were implemented, both visual and quantitative. The visual test aimed to act as a quick verification by comparing a known contour to the one created by Tricontour, while the quantitative test aimed to compare the number of pins or points inside a single confidence region (95%). By defining the total points (each representing an equal area) within the confidence region contoured by the meander algorithm vs. the number of an exactly known Fisher distribution
+To test the accuracy of the code, two tests were implemented, both visual and quantitative (to still be completed). The visual test aimed to act as a quick verification by comparing a known contour to the one created by Tricontour, while the quantitative test aimed to compare the number of pins or points inside a single confidence region (95%). By defining the total points (each representing an equal area) within the confidence region contoured by the meander algorithm vs. the number of an exactly known Fisher distribution
 
 **Test 1** 
 Using the same plotting functions and processes mentioned above, we were able to compare the two contours on a stereonet. To achieve a known simple contour, we gathered a range of pdf points within 1% of the earlier defined probability levels ((pdf_all >= 0.99 * probability levels  0.8, 0.95) & (pdf_all <= 1.01 * probability levels 0.8, 0.95)). The resulting pdf points and their respective lat and lon were plotted as individual points (scatter) against the contour line produced from the meander. Comparing the two, we determined that the two contours followed each other closely around its whole length, showing no visible gaps as seen in Figure 2. 
@@ -92,7 +93,7 @@ Using the same plotting functions and processes mentioned above, we were able to
 ![Add files via upload](figures/tricont_test.png)
 Figure 3: Visual test to demonstrate working code by comparing range of points and Tricontour contours for 95% and 80% confidence levels. Data used (Bimodal_data). 
 
-**Computational expense test**
+**Computational expense test** 
 Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determine the percetge of time and memory required to run the contour script on the Bimodal_data. These results not only will be considered as apart of the final determination of which script will be used, but also to be used a method for testing further optimisation. (Note: Claude 5.5 Anthropic wrote the testing script)
 
 ![Add files via upload](figures/planar_comp_report.png)
