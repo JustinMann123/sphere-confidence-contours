@@ -2,7 +2,7 @@
 ![Add files via upload](figures/meandering_traingles.png)
 ## Summary
 
-Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop and Roberts, in prep.). The resulting regions may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow. The goal is to find the boundary can contour each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on  ..... write up test results...
+Confidence regions for palaeomagnetic data can be built from any user-defined distribution and transformed between directional space and pole space (Heslop et al., in prep.). The resulting regions may be elongated or curved, cover a pole or split into separate regions such as normal and reversed polarity. This work develops and tests the final steps of Heslop and Roberts (in prep.) workflow. The goal is to find the boundary can contour each confidence region so that it can be plotted. The distribution is scored on an equal-area Fibonacci lattice, and the confidence levels listed by the user are converted to pdf thresholds. Three approaches were compared: polar angle sorting, contouring on a flat projection, and marching triangles directly on the sphere using the meander package. The meander approach was adopted, as it needs no projection, works at the poles and across the longitude boundary, and separates any number of regions without being told how many exist. Each method was tested against a Fisher distribution with an exactly known contour, both visually and by counting the lattice points inside each line. Meander placed the 95% line on  ..... write up test results...
 
 
 ## Introduction to Meandering Triangles 
@@ -59,7 +59,7 @@ Given the probability level, the respective pdf value must also be found (i.e., 
 ### 3. Filtering pins far from the line
 Due to the number of points and the algorithm used to interpolate and contour a single or multiple boundaries, the program is unnecessarily computationally expensive. Therefore, Filtering was implemented to remove pins outside a range surrounding the desired threshold. 
 
-To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (pdf >= 0.2 * min(contour_levels)) lie well outside every contour line and are removed. For a two regions at the 95% and 80% confidence levels (using Bimodal_data), this removes 85.28777% of the pins, so meander only triangulates about 1 in 7 of the original pins (see Figure 1). A margin below the threshold is kept, as each contour line runs between a pin above and a pin below the threshold. Further, removing pins above 1.2 times the highest threshold was also tested. This removed only an additional 4.5% of pins 89.78885% in total (See Figure 1).
+To accomplish this, Pins with a pdf below 0.2 times the lowest threshold (pdf >= 0.2 * min(contour_levels)) lie well outside every contour line and are removed. For two regions at the 95% and 80% confidence levels (using Bimodal_data), this removes 85.28777% of the pins, so meander only triangulates about 1 in 7 of the original pins (see Figure 1). A margin below the threshold is kept, as each contour line runs between a pin above and a pin below the threshold. Further, removing pins above 1.2 times the highest threshold was also tested. This removed only an additional 4.5% of pins 89.78885% in total (See Figure 1).
 
 
 ![Meander filter example](figures/meanderfilter1.png)
@@ -94,7 +94,7 @@ Using the same plotting functions and processes mentioned above, we were able to
 
 
 **Computational expense test**
-Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determine the percetge of time and memory required to run the contour script on the Bimodal_data. These results not only will be considered as apart of the final determination of which script will be used, but also to be used a method for testing further optimisation. (Note: Claude 5.5 Anthropic wrote the testing script)
+Using Scalene, a CPU, GPU, and memory profiler for Python, we looked to determine the percentage of time and memory required to run the contour script on the Bimodal_data. These results will not only be considered as part of the final determination of which script will be used, but also to be used a method for testing further optimisation. (Note: Claude 5.5 Anthropic wrote the testing script)
 
 
 ![Visual_test_meander](figures/meander_comp_test.png)
@@ -103,10 +103,10 @@ Table 1: Table 1: Table showing the % of time and peak memory required to run th
 
 
 **Computational expense test results**
-The full execution of the contouring script reached a peak memory of 1606 MB, with the two main bottlenecks being the importing of the dataset and the meander algorithm. The algorithm took up 82.0% of the time required to run, with a peak memory of 639 MB. This is comparable to that of the 02_stereographic_projection and the tricontout algortihm, with a peak of 603MB. 
+The full execution of the contouring script reached a peak memory of 1606 MB, with the two main bottlenecks being the importing of the dataset and the meander algorithm. The algorithm took up 82.0% of the time required to run, with a peak memory of 639 MB. This is comparable to that of the 02_stereographic_projection and the tricontour algorithm, with a peak of 603MB. 
 
 ## How the meander algorithm works
-This is a general breakdown of how the meander contour works, please reffer to source code for full breakdown (https://github.com/austinschneider/meander/blob/main/meander/contour_compute.py)
+This is a general breakdown of how the meander contour works, please refer to source code for full breakdown (https://github.com/austinschneider/meander/blob/main/meander/contour_compute.py)
 
 Claude (anthropic 2026) was used to assist with identifying where in the source code and how these steps take place.  
 
@@ -133,13 +133,17 @@ The contouring algorithm used: meander v0.0.3 (Austin Schneider, IceCube; LGPL-3
 
 ## Limitations
 
-- Points are placed by linear interpolation, so accuracy is limited by the pin spacing.
+- Points are placed by linear interpolation, so accuracy is limited by the pin spacing (Not really an issue with 10 million points).
 - Triangulating all 10^7 pins without filtering is computationally expensive. With filtering, the step can still be slow but is an improvement.
-- A region only a few pins wide can break the Filtering step.
 
 ## Final recommendation
+Both the stereographic projection and the meander method traced closed contours that closely followed the pins within 1% of each threshold for Bimodal_data at the 80% and 95% confidence levels. Therefore, when the projection centre is chosen well, there is no visible difference in accuracy between the two methods. However, the stereographic method currently depends on the user's choice, whereas meander does not. For this reason, meander is recommended as the final method.
 
+### Reasoning for using meander 
 
+Meander works directly on the sphere, so there is no projection centre and no antipode. The stereographic method requires the user to know where the regions lie before contouring, thus making the process more involved and likly for the user to get wrong in its current state (noting additionally that coding could be done to determine the best centre). Meander places each contour point between two pins on the sphere itself, avoiding the stretching seen in the stereographic projection. Furthermore, Meander returns each contour in colatitude and longitude, which only needs converting to degrees. The stereographic method needs the pins projected, contoured, projected back and the longitude corrected, which gives more opportunities for error.
+
+The main drawback for meander in the computational time. While it is the difference between the two methods are negligible the overall computational power required is large. Therefore, we suggest that further optimisation be investigated before a finalised and polished script is implemented following the steps detailed by Heslop and others (in prep.)
 
 ## How to run
 
