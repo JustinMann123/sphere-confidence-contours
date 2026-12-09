@@ -12,24 +12,21 @@ Python code for drawing confidence region contours (for example, the 95% region)
 
 Each method has its own folder with a notebook, a short README and figures. The folders are numbered in the order the methods were developed.
 
-| Folder | Method | Handles two regions? | Works anywhere on the sphere? | Notes |
+| Folder | Method | Separate regions? | Works anywhere on the sphere? | Status |
 |---|---|---|---|---|
-| [01_polar angle sorting | polar angle sorting | *NO* | *NO* 
-| [02_stereographic_projection | Marching triangles | *YES* | *YES* 
-| [03_meandering triangles | meander (final method) | *YES* | *YES* 
-
-## Repository layout
+| [01_polar_angle_sorting](01_polar_angle_sorting) | Polar angle sorting | No | No | Dropped |
+| [02_stereographic_projection](02_stereographic_projection) | Stereographic projection + Matplotlib tricontour | Yes | Yes, except near the point opposite the centre | Alternative |
+| [03_meander](03_meander) | Meandering triangles (meander) | Yes | Yes | Recommended |
 
 ```
 sphere-confidence-contours/
-├── README.md                     overview (this file)
-├── data/                                 
-│   ├── Unimodal_data.txt
-│   └── Bimodal_data.txt
-├── 01_polar angle sorting/
+├── README.md
+├── data/
+├── 01_polar_angle_sorting/
 ├── 02_stereographic_projection/
-└── 03_meandering triangles/
+└── 03_meander/
 ```
+
 
 ## What you need
 
